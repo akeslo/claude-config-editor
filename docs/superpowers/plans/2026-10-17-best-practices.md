@@ -136,7 +136,7 @@ struct AdviceTests {
 - [ ] **Step 1: Create the `advice` branch.** It's an orphan containing only `best-practices.json`, copied from `Resources/`. Push it to the `fork` remote. SSH needs the YubiKey, so open a Terminal for the unlock as described in the global CLAUDE.md before you push.
 - [ ] **Step 2: Check** that `curl -s <URL> | python3 -I -m json.tool` succeeds.
 - [ ] **Step 3: Create the routine** with the `schedule` skill: weekly, on repo `akeslo/claude-config-editor`, branch `advice`. Prompt: re-read the `source` page of each rule, plus the official Claude Code docs (skills, memory/CLAUDE.md, settings, hooks, MCP, plugins) and the community sources listed in the file's `sources` array. Add or update rules only when the fetched page supports them. Never rename an `id`. Set `retired: true` when a source no longer supports a rule. Keep `{"version":1,"rules":[...]}` valid JSON and validate it before committing. Commit directly to `advice` only.
-- [ ] **Step 4:** Ask the user to confirm that the routine has GitHub push access. If it doesn't, they connect it.
+- [ ] **Step 4:** Run the routine once now (the `schedule` skill's run-now). Pass: a new commit on `advice` within 15 minutes (`git ls-remote fork refs/heads/advice` changes). If the run fails with a permission error, stop and report exactly: "The advice routine can't push to akeslo/claude-config-editor: connect GitHub for routines, then rerun Step 4." Don't retry with other credentials.
 
 ### Task 6: Screen text for Ask Claude
 

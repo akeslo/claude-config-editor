@@ -10,13 +10,13 @@
 
 **Spec:** this document (sections "Decisions" to "Cut list") plus `docs/redesign/audit.md`. The user was not available to brainstorm (they opted out of questions), so every decision below is the planner's call unless marked otherwise.
 
-## Open questions (need the user)
+## Decisions (made 2026-11-13 so nothing is left open; Kes can reverse any of them)
 
-1. **TOML writes for Codex.** `~/.codex/config.toml` is TOML; there is no TOML library in the package. v1 plan: Codex settings/MCP are shown parsed read-only and edited as whole-file text (with backup). Should we add a TOML dependency (e.g. TOMLKit) for structured edits?
-2. **Keep Discover or Community?** The plan keeps Community (install skills into any provider) and cuts the Discover screen. Reverse if Discover is the one you use.
-3. **Analytics.** The plan cuts Analytics/ccusage (audit #8, unpinned npx). If you look at cost charts weekly, say so and we pin `ccusage` instead.
-4. **Which provider answers Ask AI** when several are installed: plan defaults to the provider whose screen is open, falling back to Claude Code. Do you want one global choice instead?
-5. **App and CLI names.** "ClaudeConfig" / `claude-config` no longer fit. Plan keeps the names in v1 (renaming touches bundle id, backups path, user habits). Rename later?
+1. **TOML writes for Codex:** no TOML dependency in v1. Codex settings and MCP are shown parsed, read-only, and edited as whole-file text with a backup.
+2. **Discover vs Community:** keep Community, cut the Discover screen.
+3. **Analytics:** cut Analytics/ccusage (audit #8, unpinned npx). Don't add it back in v1.
+4. **Ask AI provider:** the provider whose screen is open, falling back to Claude Code. No global setting in v1.
+5. **Names:** keep "ClaudeConfig" / `claude-config` in v1. No rename in this plan.
 
 ## Installed on this machine (checked 2026-10-19)
 
